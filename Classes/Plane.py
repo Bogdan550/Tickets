@@ -1,4 +1,4 @@
-from Seats import BusinessSeat, ComfortSeat, EconomySeat
+from Seats import BusinessSeat, ComfortSeat, EconomySeat, Seat
 from random import choice, randint
 class Plane:
     def __init__(self):

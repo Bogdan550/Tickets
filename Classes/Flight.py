@@ -5,7 +5,8 @@ class Flight:
         time = self.time(plane.bs + plane.es + plane.cs)
         self.time_out = time[0]
         self.time_in =  time[1]
-        self.prices = self.prices(self.time_flight(time[0], time[1]))
+        self.time_fl = self.time_flight(time[0], time[1])
+        self.prices = self.prices(self.time_fl)
 
     @staticmethod
     def time(s):
