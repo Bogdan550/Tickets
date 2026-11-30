@@ -21,4 +21,13 @@ class Tickets:
             print(
                 f"""{i} {j.time_out} {j.time_in} 
 {j.plane.free_bs() + j.plane.free_cs() + j.plane.free_es()}/{j.plane.bs + j.plane.es + j.plane.cs} 
-{j.prices}""")
+{j.prices} руб.""")
+        num = input()
+        i = self.flights[num]
+        print(f"НОМЕР РЕЙСА: {num}")
+        print(f"ВЫЛЕТ: {i.time_out}")
+        print(f"ВЫЛЕТ: {i.time_in}")
+        print(f"ЭКОНОМ {i.plane.free_es()}/{i.plane.es + i.plane.cs + i.plane.bs}")
+        print(f"КОМФОРТ {i.plane.free_cs()}/{i.plane.es + i.plane.cs + i.plane.bs}")
+        print(f"БИЗНЕС {i.plane.free_bs()}/{i.plane.es + i.plane.cs + i.plane.bs}")
+
