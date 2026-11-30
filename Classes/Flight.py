@@ -28,6 +28,7 @@ class Flight:
             es = choice([randint(25000, 40000)] + [randint(50000, 100000)]*5)
         cs = es*randint(13, 20) // 10
         bs = es*randint(30, 50) // 10
+        return es, cs, bs
 
     @staticmethod
     def time_flight(to, ti):
