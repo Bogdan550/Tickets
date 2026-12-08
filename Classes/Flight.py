@@ -1,8 +1,9 @@
 from random import randint, choice
+from Plane import Plane
 class Flight:
-    def __init__(self, plane):
-        self.plane = plane
-        time = self.time(plane.bs + plane.es + plane.cs)
+    def __init__(self):
+        self.plane = Plane()
+        time = self.time(self.plane.bs + self.plane.es + self.plane.cs)
         self.time_out = time[0]
         self.time_in =  time[1]
         self.time_fl = self.time_flight(time[0], time[1])
@@ -37,4 +38,5 @@ class Flight:
         return (hi - ho) % 24 * 60 + hi - ho
 
     def get_info(self):
-        return self.plane, self.time_out, self.time_in, self.prices
+        return {"ВЫЛЕТ":self.time_out, "ПРИЛЕТ": self.time_in, "ЭКОНОМ": self.plane.free_es(),"КОМФОРТ": self.plane.free_cs(),"БИЗНЕС": self.plane.free_bs(),\
+            "ВМЕСТИМОСТЬ":self.plane.bs + self.plane.es + self.plane.cs,"СТОИМОСТЬ": self.prices}

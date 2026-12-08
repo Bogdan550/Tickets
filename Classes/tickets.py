@@ -15,19 +15,35 @@ class Tickets:
     def del_flight(self, fl_ind):
         del self.flights[fl_ind]
 
+    def info_flights(self):
+        for i, j in self.flights.items():
+            info = j.get_info()
+            print(
+                f"""{i} {info["ВЫЛЕТ"]} {info["ПРИЛЕТ"]} {sum((info["БИЗНЕС"], info["КОМФОРТ"], info["ЭКОНОМ"]))}/{info["ВМЕСТИМОСТЬ"]} {info["СТОИМОСТЬ"]} руб.""")
+
+    def info_flight(self, num):
+        info = self.flights[num].get_info().items()
+        tickets = [["ТИП", "КЛАСС", "СВОБОДНО", "ЦЕНА"]] + [[str(i), info[i + 1][0], info[i + 1][1], info[5][1], info[6][i - 1]]for i in range(1, 4)]
+        flight = dict((("НОМЕР РЕЙСА", num),info[0], info[1] ("БИЛЕТЫ", tickets)))
+        for i, j in flight.items():
+            if i != "БИЛЕТЫ":
+                print(f"{i}: {j}")
+            else:
+                print(i + ":")
+                for g in j:
+                    g: str
+                    print(f"{g[0].ljust(10)}{g[1].ljust(10)}{g[2].ljust(20)}{g[3]}")
+
+    def info_ticket(self):
+        pass
     def run(self):
         print("hello")
-        for i, j in self.flights.items():
-            print(
-                f"""{i} {j.time_out} {j.time_in} 
-{j.plane.free_bs() + j.plane.free_cs() + j.plane.free_es()}/{j.plane.bs + j.plane.es + j.plane.cs} 
-{j.prices} руб.""")
-        num = input()
-        i = self.flights[num]
-        print(f"НОМЕР РЕЙСА: {num}")
-        print(f"ВЫЛЕТ: {i.time_out}")
-        print(f"ВЫЛЕТ: {i.time_in}")
-        print(f"ЭКОНОМ {i.plane.free_es()}/{i.plane.es + i.plane.cs + i.plane.bs}")
-        print(f"КОМФОРТ {i.plane.free_cs()}/{i.plane.es + i.plane.cs + i.plane.bs}")
-        print(f"БИЗНЕС {i.plane.free_bs()}/{i.plane.es + i.plane.cs + i.plane.bs}")
+        self.info_flights()
+        num = input("Введите номер рейса: ")
+        self.info_flight(num)
+        type_flight = input("Введите тип класса: ")
 
+
+t = Tickets([Flight(), Flight(), Flight()])
+
+t.info_flights()

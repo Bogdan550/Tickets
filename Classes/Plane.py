@@ -3,9 +3,9 @@ from random import choice, randint
 class Plane:
     def __init__(self):
         self.name = self.made_name()
-        self.es = self.made_ES()
-        self.bs = self.made_BS(self.es)
-        self.cs = self.made_CS(self.es)
+        self.es = [EconomySeat() for _ in range(self.made_ES())]
+        self.bs = [BusinessSeat() for _ in range(self.made_BS(self.es))]
+        self.cs = [ComfortSeat() for _ in range(self.made_CS(self.es))]
 
     @staticmethod
     def made_name():
@@ -23,7 +23,7 @@ class Plane:
     @staticmethod
     def made_CS(es):
         if es <= 150:
-            return randint(0, 18)
+            return randint(4, 18)
         elif es <= 220:
             return randint(10, 30)
         return randint(20, 40)
@@ -37,9 +37,9 @@ class Plane:
         return f"{f}/{len(self.bs)}"
 
     def free_cs(self):
-        f = len((i for i in self.bs if not i.get_taken()))
-        return f"{f}/{len(self.bs)}"
+        f = len((i for i in self.cs if not i.get_taken()))
+        return f"{f}/{len(self.cs)}"
 
     def free_es(self):
-        f = len((i for i in self.bs if not i.get_taken()))
-        return f"{f}/{len(self.bs)}"
+        f = len((i for i in self.es if not i.get_taken()))
+        return f"{f}/{len(self.es)}"
