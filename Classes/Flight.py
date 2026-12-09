@@ -3,7 +3,7 @@ from Plane import Plane
 class Flight:
     def __init__(self):
         self.plane = Plane()
-        time = self.time(self.plane.bs + self.plane.es + self.plane.cs)
+        time = self.time(self.plane.mbs + self.plane.mes + self.plane.mcs)
         self.time_out = time[0]
         self.time_in =  time[1]
         self.time_fl = self.time_flight(time[0], time[1])
@@ -18,7 +18,7 @@ class Flight:
         else:
             dif = randint(3, 7)
         time_in[0] = (time_out[0] + dif) % 24
-        return f"{time_out[0]}:{time_out[1]}", f"{time_in[0]}:{time_in[1]}"
+        return f"{time_out[0]:02d}:{time_out[1]:02d}", f"{time_in[0]:02d}:{time_in[1]:02d}"
     @staticmethod
     def prices(t):
         if t <= 210:
@@ -39,4 +39,4 @@ class Flight:
 
     def get_info(self):
         return {"ВЫЛЕТ":self.time_out, "ПРИЛЕТ": self.time_in, "ЭКОНОМ": self.plane.free_es(),"КОМФОРТ": self.plane.free_cs(),"БИЗНЕС": self.plane.free_bs(),\
-            "ВМЕСТИМОСТЬ":self.plane.bs + self.plane.es + self.plane.cs,"СТОИМОСТЬ": self.prices}
+            "ВМЕСТИМОСТЬ":( self.plane.mes, self.plane.mcs, self.plane.mbs),"СТОИМОСТЬ": self.prices}

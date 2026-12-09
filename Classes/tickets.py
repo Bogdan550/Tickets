@@ -16,23 +16,25 @@ class Tickets:
         del self.flights[fl_ind]
 
     def info_flights(self):
+        print("№" + " "*10 + "ВЫЛЕТ" + " "*6 + "ПРИЛЕТ" + " "*6 + "СВОБОДНЫХ МЕСТ" + " "*6 + "ЦЕНА ОТ")
         for i, j in self.flights.items():
             info = j.get_info()
             print(
-                f"""{i} {info["ВЫЛЕТ"]} {info["ПРИЛЕТ"]} {sum((info["БИЗНЕС"], info["КОМФОРТ"], info["ЭКОНОМ"]))}/{info["ВМЕСТИМОСТЬ"]} {info["СТОИМОСТЬ"]} руб.""")
+                f"""{i.ljust(10)} {info["ВЫЛЕТ"].ljust(10)} {info["ПРИЛЕТ"].ljust(11)} {(str(sum((info["БИЗНЕС"], info["КОМФОРТ"], info["ЭКОНОМ"])))+"/"+str(sum(info["ВМЕСТИМОСТЬ"]))).ljust(20)}{info["СТОИМОСТЬ"][0]} руб.""")
 
     def info_flight(self, num):
-        info = self.flights[num].get_info().items()
-        tickets = [["ТИП", "КЛАСС", "СВОБОДНО", "ЦЕНА"]] + [[str(i), info[i + 1][0], info[i + 1][1], info[5][1], info[6][i - 1]]for i in range(1, 4)]
-        flight = dict((("НОМЕР РЕЙСА", num),info[0], info[1] ("БИЛЕТЫ", tickets)))
+        info = list(self.flights[num].get_info().items())
+        tickets =[[str(i), info[i + 1][0], info[i + 1][1], info[5][1][i - 1], f"{info[6][1][i - 1]}"]for i in range(1, 4)]
+        flight = dict((("НОМЕР РЕЙСА", num),info[0], info[1], ("БИЛЕТЫ", tickets)))
         for i, j in flight.items():
             if i != "БИЛЕТЫ":
                 print(f"{i}: {j}")
             else:
                 print(i + ":")
+                print("ТИП".ljust(10) + "КЛАСС".ljust(10) + "СВОБОДНО".ljust(16) + "ЦЕНА")
                 for g in j:
                     g: str
-                    print(f"{g[0].ljust(10)}{g[1].ljust(10)}{g[2].ljust(20)}{g[3]}")
+                    print(f"{g[0].ljust(10)}{g[1].ljust(10)}{(str(g[2]) +'/' +str(g[3])).ljust(16)}{g[4]} руб.")
 
     def info_ticket(self):
         pass
@@ -47,3 +49,4 @@ class Tickets:
 t = Tickets([Flight(), Flight(), Flight()])
 
 t.info_flights()
+t.info_flight(input())
