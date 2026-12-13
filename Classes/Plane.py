@@ -4,12 +4,17 @@ class Plane:
     def __init__(self):
         self.name = self.made_name()
         self.mes = self.made_ES()
-        self.mbs = self.made_BS(self.mes)
-        self.mcs = self.made_CS(self.mes)
         width = self.made_width(self.mes)
-        self.es = [[EconomySeat(str(i) + j) for j in "abcdefghij"[:width if i < self.mes // width else self.mes % width]] for i in range(1, (self.mes + width - 1) // width + 1)]
-        self.bs = [[BusinessSeat(str(i) + j) for j in "abcdefghij"[:width if i < self.mbs // width else self.mbs % width]] for i in range(1, (self.mbs + width - 1) // width + 1)]
-        self.cs = [[ComfortSeat(str(i) + j) for j in "abcdefghij"[:width if i < self.mcs // width else self.mcs % width]] for i in range(1, (self.mcs + width - 1) // width + 1)]
+        self.mbs = self.made_BS(self.mes) // width * width
+        self.mcs = self.made_CS(self.mes) // width * width
+        self.mes = self.mes // width * width
+        sim = "abcdefghij"
+        self.bs = [[BusinessSeat(str(i) + j) for j in sim[:width]] for i in
+                   range(1, self.mbs // width + 1)]
+        self.cs = [[ComfortSeat(str(i) + j) for j in sim[:width]] for i in
+                   range(self.mbs // width + 1, self.mbs // width + self.mcs // width + 1)]
+        self.es = [[EconomySeat(str(i) + j) for j in sim[:width]] for i in
+                   range(self.mbs // width + self.mcs // width + 1, self.mbs // width + self.mcs // width + self.mes // width + 1)]
 
     @staticmethod
     def made_name():

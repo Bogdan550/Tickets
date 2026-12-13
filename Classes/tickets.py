@@ -1,5 +1,6 @@
 from Plane import Plane
 from Flight import Flight
+import Seats
 
 
 class Tickets:
@@ -36,8 +37,29 @@ class Tickets:
                     g: str
                     print(f"{g[0].ljust(10)}{g[1].ljust(10)}{(str(g[2]) +'/' +str(g[3])).ljust(16)}{g[4]} руб.")
 
-    def info_ticket(self):
-        pass
+    def info_seat(self, num, type):
+        t = {
+            3: self.flights[num].plane.es,
+            2: self.flights[num].plane.cs,
+            1: self.flights[num].plane.bs
+        }
+        seats = t[type]
+        sim = "abcdefghij"
+        w = len(seats[0])
+        row = sum((len(i[1]) for i in sorted(t.items(), key=lambda x:x[0])[:type-1]))
+        scheme = {4:((0, 2),(2, 4)),
+                  6:((0, 3),(3, 6)),
+                  7:((0,2),(2, 5),(5, 7)),
+                  8:((0,2),(2, 6),(6, 8)),
+                  9:((0,3),(3, 6),(6, 9)),
+                  10:((0,3),(3, 7),(7,10))
+                  }
+        aisle = " " * 5
+        print()
+        print(" "*6 + aisle.join(("  ".join(list(sim[s:f])) for s,f in scheme[w])))
+        print()
+        for i in range(len(seats)):
+            print(str(row + i+1).rjust(3).ljust(6) + aisle.join(("  ".join(["h" if not j.get_taken() else "X" for j in seats[i][s:f]]) for s,f in scheme[w])))
     def run(self):
         print("hello")
         self.info_flights()
@@ -49,4 +71,8 @@ class Tickets:
 t = Tickets([Flight(), Flight(), Flight()])
 
 t.info_flights()
-t.info_flight(input())
+num = input("Введите номер рейса: ")
+t.info_flight(num)
+t.info_seat(num, 1)
+t.info_seat(num, 2)
+t.info_seat(num, 3)

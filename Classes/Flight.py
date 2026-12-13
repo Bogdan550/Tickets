@@ -38,5 +38,5 @@ class Flight:
         return (hi - ho) % 24 * 60 + hi - ho
 
     def get_info(self):
-        return {"ВЫЛЕТ":self.time_out, "ПРИЛЕТ": self.time_in, "ЭКОНОМ": self.plane.free_es(),"КОМФОРТ": self.plane.free_cs(),"БИЗНЕС": self.plane.free_bs(),\
-            "ВМЕСТИМОСТЬ":( self.plane.mes, self.plane.mcs, self.plane.mbs),"СТОИМОСТЬ": self.prices}
+        return {"ВЫЛЕТ":self.time_out, "ПРИЛЕТ": self.time_in,"БИЗНЕС": self.plane.free_bs(),"КОМФОРТ": self.plane.free_cs(), "ЭКОНОМ": self.plane.free_es(),\
+            "ВМЕСТИМОСТЬ":(self.plane.mbs , self.plane.mcs, self.plane.mes),"СТОИМОСТЬ": self.prices}
