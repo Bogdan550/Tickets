@@ -1,7 +1,8 @@
 from Plane import Plane
 from Flight import Flight
 import Seats
-
+from random import randint, choice
+import sys
 
 class Tickets:
     def __init__(self, flights):
@@ -49,7 +50,7 @@ class Tickets:
                     if int(g[2]) == 0:
                         prc = "БИЛЕТОВ НЕТ"
                     else:
-                        x = f"{g[4]} руб."
+                        prc = f"{g[4]} руб."
                     print(f"{g[0].ljust(10)}{g[1].ljust(10)}{(str(g[2]) +'/' +str(g[3])).ljust(16)}{prc}")
 
 
@@ -76,6 +77,9 @@ class Tickets:
         print()
         for i in range(len(seats)):
             print(str(row + i+1).rjust(3).ljust(6) + aisle.join(("  ".join(["h" if not j.get_taken() else "X" for j in seats[i][s:f]]) for s,f in scheme[w])))
+        print()
+        print(" " * 6 + aisle.join(("  ".join(list(sim[s:f])) for s, f in scheme[w])))
+        print()
 
     def buy_ticket(self, num, name):
         pln = self.flights[num].plane
@@ -109,15 +113,65 @@ class Tickets:
             self.buy_ticket(num, input("Введите номер места: "))
 
     def run(self):
-        print("hello")
-        self.info_flights()
-        num = input("Введите номер рейса: ")
-        self.info_flight(num)
-        type_flight = input("Введите тип класса: ")
+        cic = {1: self.info_flights,
+                 2: self.info_flight,
+                 3: self.info_seat,
+                 4: self.buy_ticket}
+        print("""                   ИНСТРУКЦИЯ
+            - Следуйте подсказкам в терминале
+            - Если хотите выйти из программы, напишите stop
+            
+            
+            """)
+        step = 0
+        d = ""
+        num = ""
+        while True:
+            step += 1
+            if d == "stop":
+                print("Всего доброго!")
+                sys.exit()
+            if step == 1:
+                cic[1]()
+                d = input("Показать другие самолеты? (Да/Номер рейса): ")
+                if d == "Да":
+                    for _ in range(3):
+                        self.add_flight(Flight())
+                    step -= 1
+                    continue
+                else:
+                    num = d
+            elif step == 2:
+                cic[2](num)
+                d = input("Хотите вернуть обратьно? (Да/Тип): ")
+                if d == "Да":
+                    step -= 2
+                    continue
+            elif step == 3:
+                cic[3](num, int(d))
+                d = input("Хотите вернуть обратьно? Если нет - введите номер места (Да/Номер места, формата буква + ряд): ")
+                if d == "Да":
+                    step -= 2
+                    continue
+            elif step == 4:
+                cic[4](num, d)
+                print("Спасибо за покупку!")
+                print()
+                print()
+                print()
+                step = 0
+                flts = list(self.flights.keys())
+                flts.remove(num)
+                for i in range(len(self.flights) - 1 - randint(0, len(self.flights) // 2)):
+                    self.del_flight(choice(flts))
+                    flts = list(self.flights.keys())
+                    flts.remove(num)
+
+
 
 
 t = Tickets([Flight(), Flight(), Flight()])
-
+t.run()
 t.info_flights()
 num = input("Введите номер рейса: ")
 t.info_flight(num)
