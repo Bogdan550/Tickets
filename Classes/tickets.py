@@ -1,7 +1,7 @@
 from Plane import Plane
 from Flight import Flight
 import Seats
-from random import randint, choice
+from random import randint, choice, randrange
 import sys
 
 class Tickets:
@@ -61,7 +61,7 @@ class Tickets:
             1: self.flights[num].plane.bs
         }
         seats = t[type]
-        sim = "abcdefghij"
+        sim = "ABCDEFGHIJ"
         w = len(seats[0])
         row = sum((len(i[1]) for i in sorted(t.items(), key=lambda x:x[0])[:type-1]))
         scheme = {4:((0, 2),(2, 4)),
@@ -83,10 +83,12 @@ class Tickets:
 
     def buy_ticket(self, num, name):
         pln = self.flights[num].plane
-        sim = "abcdifghij"
+        sim = "ABCDEFGHIJ"
+        if name[0].upper() not in sim or any((i  not in "0123456789" for i in name[1:])):
+            raise KeyError
         w = len(self.flights[num].plane.bs[0])
         seats = pln.bs + pln.cs + pln.es
-        x = sim.find(name[0])
+        x = sim.find(name[0].upper())
         y = int(name[1:]) - 1
         seat = seats[y][x]
         if not seat.get_taken():
@@ -110,7 +112,17 @@ class Tickets:
             print("".join((str(i).ljust(10) for i in mng)))
         else:
             print("ЭТО МЕСТО УЖЕ ЗАНЯТО")
-            self.buy_ticket(num, input("Введите номер места: "))
+            self.buy_ticket(num, input("Введите номер места в формате буква + ряд: "))
+    def visitors(self, flt):
+        bs = len(flt.plane.bs)
+        cs = len(flt.plane.cs)
+        es = len(flt.plane.es)
+        for i in range(randint(0, bs)):
+            choice(choice(flt.plane.bs)).set_seat()
+        for i in range(randint(0, cs)):
+            choice(choice(flt.plane.cs)).set_seat()
+        for i in range(randint(0, es)):
+            choice(choice(flt.plane.es)).set_seat()
 
     def run(self):
         cic = {1: self.info_flights,
@@ -119,6 +131,7 @@ class Tickets:
                  4: self.buy_ticket}
         print("""                   ИНСТРУКЦИЯ
             - Следуйте подсказкам в терминале
+            - Если вы напишите команду Отмена, то вы вернетесь на шаг назад
             - Если хотите выйти из программы, напишите stop
             
             
@@ -128,34 +141,73 @@ class Tickets:
         num = ""
         while True:
             step += 1
-            if d == "stop":
-                print("Всего доброго!")
-                sys.exit()
             if step == 1:
+                for i in list(self.flights.values()):
+                    self.visitors(i)
                 cic[1]()
-                d = input("Показать другие самолеты? (Да/Номер рейса): ")
+                d = input("Показать другие самолеты? (Да/Нет): ")
                 if d == "Да":
                     for _ in range(3):
                         self.add_flight(Flight())
                     step -= 1
                     continue
+                elif d =="Нет":
+                    continue
+                elif d == "Отмена":
+                    print("У вас нет пути назад")
+                    step -= 1
+                    continue
+                elif d == "stop":
+                    print("Всего доброго!")
+                    sys.exit()
                 else:
-                    num = d
+                    step -= 1
+                    print("Неверно набранная команда.")
+                    continue
             elif step == 2:
-                cic[2](num)
-                d = input("Хотите вернуть обратьно? (Да/Тип): ")
-                if d == "Да":
-                    step -= 2
+                d = input("Введите номер рейса: ")
+                try:
+                    num = d
+                    cic[2](num)
+                except (KeyError, ValueError):
+                    if d == "Отмена":
+                        step -= 2
+                        continue
+                    elif d == "stop":
+                        print("Всего доброго!")
+                        sys.exit()
+                    print("Неверно набран номер рейса. Попробуйте снова")
+                    step -= 1
                     continue
             elif step == 3:
-                cic[3](num, int(d))
-                d = input("Хотите вернуть обратьно? Если нет - введите номер места (Да/Номер места, формата буква + ряд): ")
-                if d == "Да":
-                    step -= 2
+                d = input("Введите типа класс: ")
+                try:
+                    cic[3](num, int(d))
+                except (KeyError, ValueError):
+                    if d == "Отмена":
+                        cic[1]()
+                        step -= 2
+                        continue
+                    elif d == "stop":
+                        sys.exit()
+                    print("Неверно набран тип класс. Попробуйте снова")
+                    step -= 1
                     continue
             elif step == 4:
-                cic[4](num, d)
-                print("Спасибо за покупку!")
+                d = input("Введите номер места в формате буква + ряд: ")
+                try:
+                    cic[4](num, d)
+                except KeyError:
+                    if d == "Отмена":
+                        cic[2](num)
+                        step -= 2
+                        continue
+                    elif d == "stop":
+                        sys.exit()
+                    print("Неверно набран номер места. Попробуйте снова")
+                    step -= 1
+                    continue
+                print("Спасибо за покупку! Хорошего полета!")
                 print()
                 print()
                 print()
@@ -166,6 +218,7 @@ class Tickets:
                     self.del_flight(choice(flts))
                     flts = list(self.flights.keys())
                     flts.remove(num)
+
 
 
 
